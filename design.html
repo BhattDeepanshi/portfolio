@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Process</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    font-family:'Segoe UI', sans-serif;
+    background:#000;
+    color:#f5e6c8;
+
+    /* ✅ FOOTER FIX */
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:rgba(0,0,0,0.95);
+    border-bottom:1px solid #d4af37;
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo {
+    color:#d4af37;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav a {
+    color:#f5e6c8;
+    margin:15px;
+    text-decoration:none;
+    position:relative;
+}
+
+nav a::after {
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#d4af37;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover {
+    color:#d4af37;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* MAIN */
+main{
+    flex:1;
+}
+
+/* TITLE */
+h1 {
+    text-align:center;
+    margin:40px 0;
+    color:#d4af37;
+    letter-spacing:2px;
+}
+
+/* TIMELINE */
+.timeline {
+    position:relative;
+    max-width:900px;
+    margin:50px auto;
+}
+
+/* CENTER LINE */
+.timeline::after {
+    content:'';
+    position:absolute;
+    width:3px;
+    background:#d4af37;
+    top:0;
+    bottom:0;
+    left:50%;
+    margin-left:-1.5px;
+}
+
+/* STEP */
+.step {
+    padding:20px;
+    position:relative;
+    width:50%;
+}
+
+/* LEFT / RIGHT */
+.step:nth-child(odd) {
+    left:0;
+}
+
+.step:nth-child(even) {
+    left:50%;
+}
+
+/* CONTENT */
+.content {
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    border:1px solid rgba(212,175,55,0.3);
+    box-shadow:0 0 15px rgba(212,175,55,0.1);
+    transition:0.4s;
+}
+
+.content:hover {
+    transform:scale(1.05);
+    box-shadow:0 0 25px rgba(212,175,55,0.6);
+}
+
+/* DOT */
+.step::before {
+    content:'';
+    position:absolute;
+    width:18px;
+    height:18px;
+    background:#000;
+    border:3px solid #d4af37;
+    border-radius:50%;
+    top:25px;
+    right:-9px;
+}
+
+.step:nth-child(even)::before {
+    left:-9px;
+}
+
+/* STEP NUMBER */
+.number {
+    color:#d4af37;
+    font-size:14px;
+    margin-bottom:5px;
+}
+
+/* SCROLL ANIMATION */
+.hidden {
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.6s;
+}
+
+.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#000;
+    color:#d4af37;
+    border-top:1px solid #d4af37;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .timeline::after {
+        left:20px;
+    }
+
+    .step {
+        width:100%;
+        padding-left:50px;
+        margin-bottom:20px;
+    }
+
+    .step:nth-child(even) {
+        left:0;
+    }
+
+    .step::before {
+        left:10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">DB Portfolio</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+
+<h1>MY DESIGN PROCESS</h1>
+
+<div class="timeline">
+
+<!-- STEP 1 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">01</div>
+        <h3>🔍 Research</h3>
+        <p>I study user needs, business goals, and competitors to clearly define the problem and target audience.</p>
+    </div>
+</div>
+
+<!-- STEP 2 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">02</div>
+        <h3>📊 Analysis</h3>
+        <p>I analyze collected data, create user personas, and map user journeys for better decision making.</p>
+    </div>
+</div>
+
+<!-- STEP 3 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">03</div>
+        <h3>📝 Wireframing</h3>
+        <p>I design low-fidelity layouts to organize content structure and plan user flow effectively.</p>
+    </div>
+</div>
+
+<!-- STEP 4 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">04</div>
+        <h3>🎨 UI Design</h3>
+        <p>I create visually appealing interfaces with proper typography, colors, and design consistency.</p>
+    </div>
+</div>
+
+<!-- STEP 5 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">05</div>
+        <h3>🎯 Prototyping</h3>
+        <p>I build interactive prototypes to simulate real user interaction and validate design ideas.</p>
+    </div>
+</div>
+
+<!-- STEP 6 -->
+<div class="step hidden">
+    <div class="content">
+        <div class="number">06</div>
+        <h3>✅ Testing & Improvement</h3>
+        <p>I test usability, gather feedback, and continuously improve the design for better user experience.</p>
+    </div>
+</div>
+
+</div>
+
+</main>
+
+<footer>
+© 2026 Deepanshi | Design Process
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){
+            entry.target.classList.add("show");
+        }
+    });
+});
+
+document.querySelectorAll(".hidden").forEach((el)=>{
+    observer.observe(el);
+});
+</script>
+
+</body>
+</html>

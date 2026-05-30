@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enter Portfolio</title>
+
+<style>
+body {
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:'Segoe UI', sans-serif;
+    background:#000;
+    color:#f5e6c8;
+    overflow:hidden;
+}
+
+/* GOLD GLOW BACKGROUND */
+body::before {
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle,#d4af37 5%, transparent 60%);
+    opacity:0.08;
+    animation: moveBg 12s linear infinite;
+}
+
+@keyframes moveBg {
+    0% {transform:translate(0,0);}
+    50% {transform:translate(-120px,-120px);}
+    100% {transform:translate(0,0);}
+}
+
+/* BOX */
+.box {
+    position:relative;
+    background:rgba(20,20,20,0.9);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    border:1px solid rgba(212,175,55,0.3);
+    box-shadow:0 0 30px rgba(212,175,55,0.2);
+    animation: fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* TITLE */
+h1 {
+    font-size:30px;
+    color:#d4af37;
+    letter-spacing:1px;
+}
+
+/* BUTTONS */
+button {
+    padding:14px 25px;
+    margin:12px;
+    border:none;
+    cursor:pointer;
+    font-size:17px;
+    border-radius:10px;
+    transition:0.3s;
+    background:#111;
+    color:#d4af37;
+    border:1px solid #d4af37;
+}
+
+/* HOVER EFFECT */
+button:hover {
+    transform: scale(1.15);
+    box-shadow:0 0 20px #d4af37;
+}
+
+/* WRONG BUTTON */
+.wrong {
+    border-color:#555;
+    color:#aaa;
+}
+
+/* TIMER */
+.timer {
+    margin-top:15px;
+    font-size:18px;
+    color:#d4af37;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+    <h1>Mini Game</h1>
+    <p>Find the correct button to enter my portfolio</p>
+
+    <div id="buttons"></div>
+
+    <div class="timer">⏳ Time Left: <span id="time">10</span>s</div>
+</div>
+
+<script>
+let correctIndex = Math.floor(Math.random() * 3);
+let container = document.getElementById("buttons");
+
+// create buttons dynamically
+["Enter","Start","Go"].forEach((text,index)=>{
+    let btn = document.createElement("button");
+    btn.innerText = text;
+
+    if(index === correctIndex){
+        btn.onclick = () => {
+            playSound();
+            btn.style.background = "#d4af37";
+            btn.style.color = "#000";
+            setTimeout(()=> window.location="index.html",300);
+        };
+    } else {
+        btn.classList.add("wrong");
+        btn.onclick = () => {
+            playSound();
+            btn.style.transform = "scale(0.9)";
+            setTimeout(()=>alert("❌ Try Again!"),200);
+        };
+    }
+
+    container.appendChild(btn);
+});
+
+// TIMER
+let time = 10;
+let timer = setInterval(()=>{
+    time--;
+    document.getElementById("time").innerText = time;
+
+    if(time <= 0){
+        clearInterval(timer);
+        alert("⏰ Time's up! Reloading...");
+        location.reload();
+    }
+},1000);
+
+// SOUND
+function playSound(){
+    let audio = new Audio("https://www.soundjay.com/buttons/sounds/button-16.mp3");
+    audio.play();
+}
+</script>
+
+</body>
+</html>

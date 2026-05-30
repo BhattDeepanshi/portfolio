@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+body{
+    background:#0b0b0b;
+    color:#f5e6c8;
+    overflow-x:hidden;
+    padding-top:90px; /* space for navbar */
+}
+
+/* BACKGROUND GLOW */
+.bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.bg::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle,#d4af37 8%,transparent 60%);
+    opacity:0.12;
+    animation:move 18s linear infinite;
+}
+
+@keyframes move{
+    0%{transform:translate(0,0);}
+    50%{transform:translate(-120px,-120px);}
+    100%{transform:translate(0,0);}
+}
+
+/* NAVBAR (VERY CLEAR FIX) */
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    background:#000;
+    border-bottom:2px solid #d4af37;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 60px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.6);
+}
+
+/* LOGO */
+.logo{
+    color:#d4af37;
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+/* NAV LINKS (CLEAR + SPACED) */
+nav{
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+}
+
+nav a{
+    color:#ffffff;
+    text-decoration:none;
+    font-size:16px;
+    font-weight:500;
+    padding:6px 10px;
+    border-radius:6px;
+    transition:0.3s;
+    position:relative;
+}
+
+/* HOVER EFFECT */
+nav a:hover{
+    color:#d4af37;
+    background:rgba(212,175,55,0.08);
+}
+
+nav a::after{
+    content:"";
+    position:absolute;
+    left:10%;
+    bottom:0;
+    width:0%;
+    height:2px;
+    background:#d4af37;
+    transition:0.3s;
+}
+
+nav a:hover::after{
+    width:80%;
+}
+
+/* HEADING */
+h1{
+    text-align:center;
+    margin:20px 0 30px;
+    color:#d4af37;
+    letter-spacing:1px;
+}
+
+/* CONTAINER */
+.container{
+    width:85%;
+    margin:auto;
+}
+
+/* CARD */
+.card{
+    background:#141414;
+    padding:30px;
+    margin:30px 0;
+    border-radius:18px;
+    border:1px solid rgba(212,175,55,0.25);
+    box-shadow:0 0 15px rgba(212,175,55,0.08);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 0 25px rgba(212,175,55,0.3);
+}
+
+/* TIMELINE */
+.timeline{
+    position:relative;
+    padding-left:25px;
+}
+
+.timeline::before{
+    content:"";
+    position:absolute;
+    left:5px;
+    top:0;
+    width:3px;
+    height:100%;
+    background:#d4af37;
+}
+
+.timeline li{
+    list-style:none;
+    margin:12px 0;
+    position:relative;
+}
+
+.timeline li::before{
+    content:"";
+    position:absolute;
+    left:-12px;
+    top:6px;
+    width:10px;
+    height:10px;
+    background:#d4af37;
+    border-radius:50%;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:15px;
+    margin-top:40px;
+    border-top:1px solid #d4af37;
+    color:#d4af37;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header{
+        flex-direction:column;
+        gap:10px;
+        padding:15px;
+    }
+
+    body{
+        padding-top:130px;
+    }
+
+    nav{
+        justify-content:center;
+        gap:15px;
+    }
+
+    .container{
+        width:95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+<div class="logo">DB Portfolio</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<h1>About Me</h1>
+
+<div class="container">
+
+<div class="card">
+<h2>Introduction</h2>
+<p>
+I am a passionate UI/UX Designer and Developer focused on creating modern, user-friendly 
+and visually appealing digital experiences.
+</p>
+</div>
+
+<div class="card">
+<h2>Internship Experience</h2>
+<ul class="timeline">
+<li>UI/UX analysis of real-world websites</li>
+<li>Wireframes and layout design</li>
+<li>Bug & issue identification</li>
+<li>Poster and video design</li>
+<li>UX improvement work</li>
+</ul>
+</div>
+
+<div class="card">
+<h2>Company</h2>
+<p><b>Shriram Software Solutions</b></p>
+<ul>
+<li>Web Development</li>
+<li>Mobile Apps</li>
+<li>Digital Solutions</li>
+</ul>
+</div>
+
+</div>
+
+<footer>
+© 2026 Deepanshi | About Page
+</footer>
+
+</body>
+</html>
